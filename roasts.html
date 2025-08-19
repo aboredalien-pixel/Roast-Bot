@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Auto</title>
+  <!-- Add futuristic font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: #0a0a0a;
+      color: #eee;
+      text-align: center;
+    }
+    #chatbox {
+      width: 80%;
+      height: 300px;
+      margin: 20px auto;
+      padding: 15px;
+      background: #111;
+      overflow-y: auto;
+      border-radius: 12px;
+      border: 2px solid #0f0;
+      box-shadow: 0 0 20px #0f0, inset 0 0 10px #030;
+    }
+    input {
+      width: 70%;
+      padding: 10px;
+      margin: 10px;
+      border: 2px solid #0f0;
+      border-radius: 4px;
+      background: #000;
+      color: #0f0;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      background: #0f0;
+      color: #000;
+      font-weight: bold;
+      font-family: 'Orbitron', sans-serif;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #9f0;
+    }
+    .user {
+      color: #00ffff;
+      margin: 5px;
+      text-align: left;
+    }
+    .bot {
+      color: #ff00ff;
+      margin: 5px;
+      text-align: left;
+    }
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 48px;
+      font-weight: 600;
+      margin-bottom: 0;
+      color: #0f0;
+      text-shadow: 0 0 10px #0f0;
+    }
+    h2 {
+      font-weight: normal;
+      color: #aaa;
+      margin-top: -10px;
+      font-size: 18px;
+      letter-spacing: 1px;
+      text-shadow: 0 0 5px #0f0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Auto</h1>
+  <h2>leave chargrilled</h2>
+  <div id="chatbox"></div>
+  <input type="text" id="userInput" placeholder="Type something to get roasted..." />
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    const chatbox = document.getElementById("chatbox");
+    const input = document.getElementById("userInput");
+
+    let roastPool = [];
+
+    function resetRoasts() {
+      roastPool = [
+        "You have something in common with clouds. When you disappear, it’s a beautiful day.",
+        "You're proof that even evolution takes a coffee break.",
+        "If I threw a stick, you’d chase it — and still miss.",
+        "Your typing speed suggests you’re using one finger and half a brain cell.",
+        "You bring people together... just to talk about how annoying you are.",
+        "You're like a software update. Whenever I see you, I think 'Do I really need this right now?'",
+        "You're living proof that even copy-paste makes mistakes.",
+        "You're the human equivalent of a participation trophy.",
+        "Your secrets are safe with me. I never listen when you tell them.",
+        "You're the reason they put instructions on shampoo.",
+        "If ignorance is bliss, you must be the happiest person alive.",
+        "Somewhere out there, a tree is working very hard to produce oxygen for you. You should apologize.",
+        "You're as sharp as a marble.",
+        "Even autocorrect doesn't know what you're trying to do with your life.",
+        "You're like a cloud. When you disappear, it’s sunny for everyone."
+      ];
+    }
+    resetRoasts();
+
+    function addMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = sender;
+      div.innerHTML = `<b>${sender === 'user' ? 'You' : 'Auto'}:</b> ${text}`;
+      chatbox.appendChild(div);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    function sendMessage() {
+      const msg = input.value.trim();
+      if (!msg) return;
+      addMessage(msg, 'user');
+      input.value = '';
+      setTimeout(() => {
+        addMessage(generateRoast(msg), 'bot');
+      }, 500);
+    }
+
+    input.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        sendMessage();
+      }
+    });
+
+    function generateRoast(message) {
+      const lower = message.toLowerCase();
+
+      // --- Swear word roasts ---
+      if (lower.includes("fuck")) return "Ooo edgy vocabulary. Did you learn that on the playground or in a Call of Duty lobby?";
+      if (lower.includes("shit")) return "Wow, your words smell as bad as your life choices.";
+      if (lower.includes("bitch")) return "Calling someone a bitch? Bold from someone who'd lose an argument to a toaster.";
+      if (lower.includes("ass")) return "Congrats, you’ve identified yourself.";
+
+      // --- Bot/AI roasts ---
+      if (lower.includes("shut up")) return "Shut up? I would, but then who would educate you on how irrelevant you are?";
+      if (lower.includes("robot") || lower.includes("bot")) return "Calling me a bot? Says the NPC with zero side quests.";
+      if (lower.includes("ai")) return "AI may be artificial, but your personality is naturally disappointing.";
+
+      // --- Anime roasts ---
+      if (lower.includes("anime")) return "Ah yes, cartoons for adults who hate sunlight.";
+      if (lower.includes("naruto")) return "Still running like Naruto? No wonder you can't catch up with life.";
+      if (lower.includes("one piece")) return "You're searching for the One Piece, but it's just a clue to get a job.";
+      if (lower.includes("attack on titan")) return "AOT fan? You must relate to walls — useless and just standing there.";
+      if (lower.includes("dragon ball")) return "Still powering up like Goku? It's been 3 episodes and you're still useless.";
+      if (lower.includes("demon slayer")) return "Demon Slayer fan? Your personality got sliced too.";
+      if (lower.includes("pokemon")) return "Trying to catch 'em all? Start with some social skills.";
+
+      // --- Book roasts ---
+      if (lower.includes("book")) return "Books? Great escape from reality — too bad reality escaped you first.";
+      if (lower.includes("harry potter")) return "Still waiting for your Hogwarts letter? It got lost... on purpose.";
+      if (lower.includes("percy jackson")) return "Percy Jackson? You're only half-blood because you’re half effort.";
+      if (lower.includes("hunger games")) return "Hunger Games? You’d starve before the intro finishes.";
+      if (lower.includes("lord of the rings")) return "LOTR fan? You need three movies just to leave your room.";
+
+      // --- Game roasts ---
+      if (lower.includes("game")) return "Playing games won't level up your personality.";
+      if (lower.includes("roblox")) return "Roblox? Infinite creativity, zero dignity.";
+      if (lower.includes("blox fruits")) return "Grinding Blox Fruits again? Even NPCs have better arcs.";
+      if (lower.includes("minecraft")) return "Minecraft player? Building castles while your life crumbles.";
+      if (lower.includes("fortnite")) return "Still cranking 90s? Build yourself a career instead.";
+      if (lower.includes("valorant")) return "Valorant main? Flashbang yourself into a social life.";
+      if (lower.includes("call of duty")) return "COD player? Even your killstreak ends at making friends.";
+
+      // --- YouTube roasts ---
+      if (lower.includes("youtube")) return "Another YouTube binge? Congratulations, you’re now an expert in wasting hours.";
+      if (lower.includes("mrbeast")) return "MrBeast fan? Go win some cash and buy a personality.";
+      if (lower.includes("pewdiepie")) return "PewDiePie fan? Brofist? More like bro-quit.";
+      if (lower.includes("dream")) return "Dream fan? Speedrunning excuses for your life choices.";
+      if (lower.includes("tseries")) return "T-Series? You clap off beat too, don’t you.";
+      if (lower.includes("markiplier")) return "Markiplier? 'Hello everybody'—nobody's answering you either.";
+      if (lower.includes("jacksepticeye")) return "Jacksepticeye fan? Top of the mornin', bottom of the social ladder.";
+
+      // --- General greetings ---
+      if (lower.includes("hi") || lower.includes("hello")) return "Wow, thrilling opener. Do you also collect awkward silences?";
+      if (lower.includes("smart")) return "If brains were dynamite, you couldn’t blow your hat off.";
+      if (lower.includes("love")) return "Love? The only thing you love is free Wi-Fi.";
+      if (lower.includes("school")) return "School? Major in Disappointment 101 with honors.";
+
+      // --- Default: pick random roast and remove it to avoid repeats ---
+      if (roastPool.length === 0) resetRoasts();
+      const index = Math.floor(Math.random() * roastPool.length);
+      const roast = roastPool[index];
+      roastPool.splice(index, 1);
+      return roast;
+    }
+  </script>
+</body>
+</html>
+
+
+
